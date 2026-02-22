@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'zbekkonsert Davlat Muassasasi – Navoiy Viloyati</title>
+<meta name="description" content="O'zbekkonsert davlat muassasasi Navoiy viloyati – Madaniyat va san'at sohasida xizmat qiluvchi davlat muassasasi">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1F2B8F;--primary-dark:#15206b;--primary-light:#3a4db5;
+  --accent:#B22222;--steel:#3D4F7C;
+  --white:#fff;--off:#F5F6FA;--g50:#F0F2F8;--g100:#E2E6F0;
+  --g300:#B0B8D4;--g500:#7A85A8;--g700:#3D4560;
+  --text:#141828;--muted:#6B7499;--border:#DDE1EF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── HEADER ── */
+header{background:var(--white);border-bottom:3px solid var(--primary);box-shadow:0 2px 18px rgba(31,43,143,.09);position:sticky;top:0;z-index:1000;}
+.header-inner{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px;}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;flex-shrink:0;cursor:pointer;}
+.logo-emblem{width:62px;height:62px;flex-shrink:0;}
+.logo-divider{width:1px;height:44px;background:var(--g100);flex-shrink:0;}
+.logo-text{display:flex;flex-direction:column;gap:2px;}
+.logo-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--primary);line-height:1.25;}
+.logo-region{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+nav{display:flex;align-items:center;gap:1px;}
+nav a{color:var(--g700);text-decoration:none;font-size:13px;font-weight:600;padding:10px 13px;border-radius:3px;transition:color .2s,background .2s;white-space:nowrap;position:relative;cursor:pointer;}
+nav a:hover{color:var(--primary);background:var(--g50);}
+nav a.active{color:var(--primary);}
+nav a.active::after{content:'';position:absolute;bottom:-3px;left:12px;right:12px;height:3px;background:var(--accent);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.hamburger span{width:24px;height:2px;background:var(--primary);border-radius:2px;display:block;transition:.3s;}
+
+/* ── TICKER ── */
+.ticker-bar{background:var(--primary);color:rgba(255,255,255,.85);padding:9px 0;overflow:hidden;font-size:12.5px;display:flex;align-items:center;}
+.ticker-label{background:var(--accent);color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 18px;white-space:nowrap;flex-shrink:0;}
+.ticker-track{flex:1;overflow:hidden;}
+.ticker-inner{display:inline-flex;animation:ticker 40s linear infinite;white-space:nowrap;padding-left:40px;}
+.ticker-inner span{padding:0 36px;}
+.ticker-sep{color:rgba(255,255,255,.3);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── HERO ── */
+.hero{position:relative;height:600px;overflow:hidden;background:var(--primary-dark);}
+.slides-wrapper{display:flex;height:100%;transition:transform .8s cubic-bezier(.4,0,.2,1);}
+.slide{min-width:100%;height:100%;position:relative;flex-shrink:0;}
+.slide-bg{width:100%;height:100%;display:block;}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,20,80,.88) 0%,rgba(15,20,80,.6) 50%,rgba(15,20,80,.18) 100%);}
+.slide-line{position:absolute;left:64px;top:80px;bottom:80px;width:3px;background:var(--accent);}
+.slide-content{position:absolute;bottom:0;left:0;right:0;padding:0 88px 72px;max-width:800px;}
+.slide-tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:14px;}
+.slide-tag::before{content:'';width:24px;height:2px;background:var(--accent);display:block;}
+.slide-title{font-family:'Playfair Display',serif;font-size:46px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:16px;}
+.slide-desc{font-size:16px;color:rgba(255,255,255,.75);line-height:1.65;margin-bottom:32px;font-weight:300;max-width:540px;}
+.slide-btn{display:inline-block;background:var(--white);color:var(--primary);text-decoration:none;padding:12px 28px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;transition:background .2s,color .2s;cursor:pointer;border:none;font-family:inherit;}
+.slide-btn:hover{background:var(--primary-light);color:#fff;}
+.slider-controls{position:absolute;bottom:28px;right:40px;display:flex;gap:6px;z-index:10;}
+.slider-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;border:none;padding:0;transition:all .3s;}
+.slider-dot.active{background:#fff;width:22px;border-radius:4px;}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;width:48px;height:48px;border-radius:2px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10;backdrop-filter:blur(6px);}
+.slider-arrow:hover{background:rgba(255,255,255,.18);}
+.slider-arrow.prev{left:28px;}.slider-arrow.next{right:28px;}
+.slide-counter{position:absolute;top:32px;right:44px;font-size:13px;color:rgba(255,255,255,.5);font-weight:600;z-index:10;}
+.slide-counter strong{color:#fff;}
+
+/* ── COMMON ── */
+.container{max-width:1320px;margin:0 auto;padding:0 32px;}
+section{padding:80px 0;}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.section-label::before{content:'';width:28px;height:2px;background:var(--accent);}
+.section-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--primary);line-height:1.2;}
+.section-subtitle{font-size:16px;color:var(--muted);margin-top:10px;font-weight:300;line-height:1.65;}
+.section-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:24px;}
+.btn-outline{border:1.5px solid var(--primary);color:var(--primary);padding:10px 24px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap;flex-shrink:0;cursor:pointer;background:none;font-family:inherit;display:inline-block;}
+.btn-outline:hover{background:var(--primary);color:#fff;}
+.btn-primary-solid{background:var(--primary);color:#fff;padding:12px 28px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:background .2s;cursor:pointer;border:none;font-family:inherit;display:inline-block;}
+.btn-primary-solid:hover{background:var(--primary-dark);}
+
+/* ── PAGE HERO BANNER (inner pages) ── */
+.page-hero{background:linear-gradient(105deg,var(--primary-dark) 0%,var(--primary) 60%,var(--primary-light) 100%);padding:64px 0 56px;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 48px,rgba(255,255,255,1) 48px,rgba(255,255,255,1) 49px),repeating-linear-gradient(90deg,transparent,transparent 48px,rgba(255,255,255,1) 48px,rgba(255,255,255,1) 49px);}
+.page-hero-inner{position:relative;max-width:1320px;margin:0 auto;padding:0 32px;}
+.page-hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px;}
+.page-hero-tag::before{content:'';width:24px;height:2px;background:var(--accent);display:block;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:#fff;line-height:1.18;margin-bottom:14px;}
+.page-hero p{font-size:16px;color:rgba(255,255,255,.7);font-weight:300;line-height:1.65;max-width:640px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:12.5px;color:rgba(255,255,255,.45);}
+.breadcrumb span{cursor:pointer;transition:color .2s;}
+.breadcrumb span:hover{color:rgba(255,255,255,.8);}
+.breadcrumb-sep{color:rgba(255,255,255,.25);}
+
+/* ── NEWS GRID ── */
+.news-grid{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.news-card{background:var(--white);cursor:pointer;transition:box-shadow .25s;display:flex;flex-direction:column;}
+.news-card:hover{box-shadow:0 0 0 2px var(--primary) inset;position:relative;z-index:1;}
+.news-card.featured{grid-row:span 2;}
+.news-thumb{width:100%;aspect-ratio:16/9;display:block;background:var(--g100);overflow:hidden;}
+.news-card.featured .news-thumb{aspect-ratio:16/10;}
+.news-thumb svg{width:100%;height:100%;display:block;}
+.news-body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column;}
+.news-cat{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+.news-cat::before{content:'';width:14px;height:2px;background:var(--accent);display:block;}
+.news-title-el{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--text);line-height:1.38;margin-bottom:10px;flex:1;}
+.news-card.featured .news-title-el{font-size:24px;}
+.news-excerpt{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px;}
+.news-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--g100);padding-top:14px;margin-top:auto;}
+.news-date{font-size:12px;color:var(--g500);font-weight:500;}
+.news-read{font-size:12px;font-weight:700;color:var(--primary);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:4px;cursor:pointer;background:none;border:none;font-family:inherit;transition:gap .2s;}
+.news-read::after{content:'→';}
+.news-card:hover .news-read{gap:8px;}
+
+/* ── STATS ── */
+.stats-strip{background:var(--primary-dark);border-top:4px solid var(--accent);}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-item{padding:44px 40px;border-right:1px solid rgba(255,255,255,.08);text-align:center;position:relative;}
+.stat-item:last-child{border-right:none;}
+.stat-item::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--accent);transition:width .4s ease;}
+.stat-item:hover::after{width:50%;}
+.stat-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:#fff;line-height:1;display:block;margin-bottom:8px;}
+.stat-unit{font-size:22px;color:rgba(255,255,255,.5);vertical-align:super;font-weight:400;font-family:'Source Sans 3',sans-serif;}
+.stat-label{font-size:13px;color:rgba(255,255,255,.55);letter-spacing:.04em;}
+
+/* ── EVENTS ── */
+.events-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.event-card{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--primary);display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;cursor:pointer;}
+.event-card:hover{box-shadow:0 16px 48px rgba(31,43,143,.12);transform:translateY(-4px);}
+.event-poster-wrap{position:relative;overflow:hidden;}
+.event-poster{width:100%;aspect-ratio:3/2;display:block;background:var(--g100);}
+.event-poster svg{width:100%;height:100%;}
+.event-date-badge{position:absolute;top:0;left:0;background:var(--primary-dark);color:#fff;padding:10px 16px;text-align:center;line-height:1.1;min-width:60px;}
+.event-date-badge .day{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;}
+.event-date-badge .month{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.event-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.event-venue{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:9px;}
+.event-title-el{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--text);line-height:1.38;margin-bottom:12px;flex:1;}
+.event-meta{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.event-btn{display:block;background:var(--primary);color:#fff;padding:11px 20px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;text-align:center;border-radius:2px;transition:background .2s;cursor:pointer;border:none;font-family:inherit;}
+.event-btn:hover{background:var(--primary-dark);}
+
+/* ── ABOUT STRIP ── */
+.about-strip{background:var(--primary);overflow:hidden;position:relative;}
+.about-strip-pattern{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 48px,rgba(255,255,255,1) 48px,rgba(255,255,255,1) 49px),repeating-linear-gradient(90deg,transparent,transparent 48px,rgba(255,255,255,1) 48px,rgba(255,255,255,1) 49px);}
+.about-strip-inner{position:relative;max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:stretch;}
+.about-strip-text{flex:1;padding:64px 56px 64px 0;border-right:1px solid rgba(255,255,255,.12);}
+.about-strip-text h2{font-family:'Playfair Display',serif;font-size:36px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:18px;}
+.about-strip-text p{font-size:15.5px;color:rgba(255,255,255,.68);line-height:1.72;font-weight:300;max-width:580px;margin-bottom:32px;}
+.about-strip-btns{display:flex;gap:14px;}
+.btn-white{background:#fff;color:var(--primary);padding:13px 28px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:background .2s;cursor:pointer;border:none;font-family:inherit;display:inline-block;}
+.btn-white:hover{background:var(--off);}
+.btn-ghost-white{border:1.5px solid rgba(255,255,255,.35);color:rgba(255,255,255,.8);padding:13px 28px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:border-color .2s,color .2s;cursor:pointer;background:none;font-family:inherit;display:inline-block;}
+.btn-ghost-white:hover{border-color:#fff;color:#fff;}
+.about-strip-links{width:320px;flex-shrink:0;padding:48px 0 48px 48px;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.about-link{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:13.5px;font-weight:500;transition:background .2s,color .2s;border-left:2px solid transparent;cursor:pointer;}
+.about-link:hover{background:rgba(255,255,255,.07);color:#fff;border-left-color:var(--accent);}
+.about-link-icon{width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.about-link-label{flex:1;}
+.about-link-arrow{font-size:14px;opacity:.4;}
+
+/* ── GALLERY ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:220px 220px;gap:4px;}
+.gallery-item{position:relative;overflow:hidden;background:var(--g100);cursor:pointer;}
+.gallery-item:nth-child(1){grid-column:span 5;grid-row:span 2;}
+.gallery-item:nth-child(2){grid-column:span 4;}
+.gallery-item:nth-child(3){grid-column:span 3;}
+.gallery-item:nth-child(4){grid-column:span 3;}
+.gallery-item:nth-child(5){grid-column:span 4;}
+.gallery-item svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.gallery-item:hover svg{transform:scale(1.06);}
+.gallery-overlay{position:absolute;inset:0;background:rgba(21,32,107,0);display:flex;align-items:flex-end;padding:18px;transition:background .3s;}
+.gallery-item:hover .gallery-overlay{background:rgba(21,32,107,.55);}
+.gallery-caption{color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;letter-spacing:.1em;font-size:10.5px;font-weight:700;text-transform:uppercase;}
+.gallery-item:hover .gallery-caption{opacity:1;transform:translateY(0);}
+
+/* ── DOCS ── */
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.doc-item{background:var(--white);padding:20px 22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background .18s;border-left:3px solid transparent;}
+.doc-item:hover{background:var(--g50);border-left-color:var(--primary);}
+.doc-icon{width:44px;height:44px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;flex-shrink:0;}
+.doc-info{flex:1;min-width:0;}
+.doc-title{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:5px;}
+.doc-meta{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--muted);}
+.doc-badge{background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;}
+.doc-dl{width:36px;height:36px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:16px;flex-shrink:0;transition:background .18s,border-color .18s;}
+.doc-item:hover .doc-dl{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* ── CONTACTS ── */
+.contacts-layout{display:grid;grid-template-columns:1fr 1.2fr;border:1px solid var(--border);}
+.contact-left{padding:48px;border-right:1px solid var(--border);}
+.contact-left h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--primary);margin-bottom:32px;font-weight:700;}
+.contact-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--g100);}
+.contact-item:last-child{border-bottom:none;}
+.contact-ic{width:40px;height:40px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0;}
+.contact-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);margin-bottom:4px;}
+.contact-value{font-size:14.5px;color:var(--text);font-weight:500;line-height:1.55;}
+.contact-right{min-height:360px;background:var(--g50);}
+.contact-right svg{width:100%;height:100%;}
+
+/* ── CONTACT FORM ── */
+.contact-form{background:var(--g50);border:1px solid var(--border);padding:40px;border-radius:4px;}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--primary);margin-bottom:28px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:.02em;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:4px;font-size:14px;font-family:inherit;background:var(--white);color:var(--text);transition:border-color .2s;outline:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* ── INFO CARDS ── */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;}
+.info-card{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--primary);padding:28px 26px;transition:box-shadow .25s,transform .25s;}
+.info-card:hover{box-shadow:0 12px 40px rgba(31,43,143,.1);transform:translateY(-3px);}
+.info-card-icon{font-size:32px;margin-bottom:16px;}
+.info-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--primary);margin-bottom:10px;}
+.info-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;border:1px solid var(--border);}
+.data-table th{background:var(--g50);padding:13px 18px;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--border);}
+.data-table td{padding:14px 18px;border-bottom:1px solid var(--g100);font-size:14px;color:var(--text);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--g50);}
+.badge{display:inline-block;padding:3px 10px;border-radius:2px;font-size:11px;font-weight:700;}
+.badge-blue{background:#dbeafe;color:#1e40af;}
+.badge-green{background:#d1fae5;color:#065f46;}
+.badge-red{background:#fee2e2;color:#991b1b;}
+
+/* ── ACCORDION ── */
+.accordion{border:1px solid var(--border);}
+.acc-item{border-bottom:1px solid var(--border);}
+.acc-item:last-child{border-bottom:none;}
+.acc-header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;cursor:pointer;transition:background .2s;background:var(--white);}
+.acc-header:hover{background:var(--g50);}
+.acc-header h4{font-size:15px;font-weight:600;color:var(--text);}
+.acc-arrow{font-size:18px;color:var(--primary);transition:transform .3s;}
+.acc-item.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{display:none;padding:20px 24px;background:var(--g50);font-size:14.5px;color:var(--muted);line-height:1.7;}
+.acc-item.open .acc-body{display:block;}
+
+/* ── TABS ── */
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:32px;gap:0;}
+.tab-btn{padding:12px 24px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;background:none;border:none;font-family:inherit;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .2s;letter-spacing:.02em;}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--accent);}
+.tab-btn:hover{color:var(--primary);}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .3s ease;}
+
+/* ── INTERACTIVE ── */
+.service-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.service-card{background:var(--white);border:1px solid var(--border);padding:32px 28px;display:flex;align-items:flex-start;gap:20px;transition:box-shadow .25s,border-color .25s;cursor:pointer;}
+.service-card:hover{box-shadow:0 8px 32px rgba(31,43,143,.1);border-color:var(--primary);}
+.service-card-icon{width:52px;height:52px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex-shrink:0;border-radius:4px;}
+.service-card-info h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.service-card-info p{font-size:14px;color:var(--muted);line-height:1.65;}
+.service-card-info .sc-link{color:var(--primary);font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:12px;cursor:pointer;}
+.service-card-info .sc-link::after{content:'→';transition:transform .2s;}
+.service-card:hover .sc-link::after{transform:translateX(4px);}
+
+/* ── OPEN DATA ── */
+.open-data-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.od-card{background:var(--white);border:1px solid var(--border);padding:24px 20px;text-align:center;cursor:pointer;transition:box-shadow .25s,transform .25s;text-decoration:none;display:block;}
+.od-card:hover{box-shadow:0 8px 28px rgba(31,43,143,.1);transform:translateY(-3px);}
+.od-icon{font-size:36px;margin-bottom:14px;display:block;}
+.od-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.od-desc{font-size:12.5px;color:var(--muted);}
+.od-format{display:inline-block;background:var(--g50);border:1px solid var(--border);font-size:10.5px;font-weight:700;color:var(--primary);padding:2px 8px;margin-top:10px;letter-spacing:.05em;}
+
+/* ── FOOTER ── */
+footer{background:var(--primary-dark);}
+.footer-top{border-bottom:1px solid rgba(255,255,255,.07);padding:56px 0;}
+.footer-grid{max-width:1320px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;}
+.footer-logo{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.footer-logo-text{font-family:'Playfair Display',serif;font-size:14.5px;color:#fff;font-weight:700;line-height:1.3;}
+.footer-logo-region{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:2px;}
+.footer-desc{font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.5);margin-bottom:26px;}
+.footer-socials{display:flex;gap:8px;}
+.footer-social{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:12px;font-weight:700;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+.footer-social:hover{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.07);}
+.footer-col h4{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06);}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:13.5px;transition:color .2s;display:flex;align-items:center;gap:7px;cursor:pointer;}
+.footer-links a::before{content:'';width:10px;height:1px;background:rgba(255,255,255,.2);flex-shrink:0;transition:width .2s,background .2s;}
+.footer-links a:hover{color:rgba(255,255,255,.9);}
+.footer-links a:hover::before{width:16px;background:var(--accent);}
+.footer-bottom{max-width:1320px;margin:0 auto;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:10px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{display:none;}
+  nav.open{display:flex;flex-direction:column;position:fixed;top:86px;left:0;right:0;background:#fff;border-bottom:3px solid var(--primary);padding:16px;gap:4px;z-index:999;box-shadow:0 20px 48px rgba(0,0,0,.15);}
+  .hamburger{display:flex;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .events-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gallery-item{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;}
+  .about-strip-inner{flex-direction:column;}
+  .about-strip-text{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:40px;padding-right:0;}
+  .about-strip-links{width:100%;padding:32px 0 40px;}
+  .docs-grid{grid-template-columns:1fr 1fr;}
+  .contacts-layout{grid-template-columns:1fr;}
+  .contact-right{min-height:280px;}
+  .open-data-grid{grid-template-columns:1fr 1fr;}
+  .service-cards{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .hero{height:500px;}
+  .slide-content{padding:0 28px 56px;}
+  .slide-title{font-size:30px;}
+  .slide-line{left:28px;}
+  .news-grid{grid-template-columns:1fr;}
+  .news-card.featured{grid-row:auto;}
+  .events-grid,.docs-grid,.open-data-grid,.info-grid,.form-grid2{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:56px 0;}
+  .section-title{font-size:26px;}
+  .page-hero h1{font-size:30px;}
+  .contacts-layout{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     HEADER (always visible)
+════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <svg class="logo-emblem" viewBox="0 0 62 62" fill="none">
+        <circle cx="31" cy="31" r="31" fill="#1F2B8F"/>
+        <circle cx="31" cy="31" r="28" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <path d="M22.5 41 Q16 32 17 22 Q18 12 31 10 Q44 12 45 22 Q46 32 39.5 41 Q36 46 31 47 Q26 46 22.5 41Z" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6"/>
+        <path d="M21.5 22 Q20 34 23 40" stroke="rgba(255,255,255,0.88)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M40.5 22 Q42 34 39 40" stroke="rgba(255,255,255,0.88)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <line x1="21" y1="24" x2="41" y2="24" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="25.5" y1="24" x2="25.5" y2="43.5" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="28.2" y1="24" x2="28.2" y2="46" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="31" y1="24" x2="31" y2="46.5" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="33.8" y1="24" x2="33.8" y2="46" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="36.5" y1="24" x2="36.5" y2="43.5" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" stroke-linecap="round"/>
+        <circle cx="22" cy="15" r="2.2" fill="rgba(255,255,255,0.88)"/>
+        <circle cx="26.5" cy="12" r="2.2" fill="rgba(255,255,255,0.88)"/>
+        <circle cx="31" cy="10.5" r="2.4" fill="rgba(255,255,255,0.96)"/>
+        <circle cx="35.5" cy="12" r="2.2" fill="rgba(255,255,255,0.88)"/>
+        <circle cx="40" cy="15" r="2.2" fill="rgba(255,255,255,0.88)"/>
+        <line x1="22" y1="17" x2="22" y2="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="26.5" y1="14" x2="26.5" y2="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="31" y1="12.8" x2="31" y2="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="35.5" y1="14" x2="35.5" y2="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="40" y1="17" x2="40" y2="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M23.5 41 Q22 47 25.5 48.5 Q29 50 31 48" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <path d="M38.5 41 Q40 47 36.5 48.5 Q33 50 31 48" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-divider"></div>
+      <div class="logo-text">
+        <span class="logo-name">O'zbekkonsert davlat muassasasi</span>
+        <span class="logo-region">Navoiy viloyati</span>
+      </div>
+    </div>
+
+    <nav id="mainNav">
+      <a data-page="home" class="active" onclick="showPage('home')">Bosh sahifa</a>
+      <a data-page="about" onclick="showPage('about')">O'zbekkonsert</a>
+      <a data-page="news" onclick="showPage('news')">Axborot xizmati</a>
+      <a data-page="interactive" onclick="showPage('interactive')">Interaktiv xizmatlar</a>
+      <a data-page="opendata" onclick="showPage('opendata')">Ochiq ma'lumotlar</a>
+      <a data-page="documents" onclick="showPage('documents')">Me'yoriy hujjatlar</a>
+      <a data-page="contact" onclick="showPage('contact')">Aloqa</a>
+    </nav>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menyu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- TICKER (always visible) -->
+<div class="ticker-bar">
+  <div class="ticker-label">Yangiliklar</div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="tickerInner">
+      <span>Navoiy viloyatida yillik madaniyat festivali boshlanmoqda</span><span class="ticker-sep"> · </span>
+      <span>O'zbekkonsert muassasasining navbatdagi konserti e'lon qilindi</span><span class="ticker-sep"> · </span>
+      <span>Viloyat san'at festivali g'oliblari aniqlandi</span><span class="ticker-sep"> · </span>
+      <span>2026-yil birinchi chorak tadbirlar rejasi tasdiqlandi</span><span class="ticker-sep"> · </span>
+      <span>Xalqaro musiqa festivali uchun ariza qabul qilinmoqda</span><span class="ticker-sep"> · </span>
+      <span>Navro'z bayrami munosabati bilan maxsus konsert e'lon qilindi</span><span class="ticker-sep"> · </span>
+      <span>Navoiy viloyatida yillik madaniyat festivali boshlanmoqda</span><span class="ticker-sep"> · </span>
+      <span>O'zbekkonsert muassasasining navbatdagi konserti e'lon qilindi</span><span class="ticker-sep"> · </span>
+      <span>Viloyat san'at festivali g'oliblari aniqlandi</span><span class="ticker-sep"> · </span>
+      <span>2026-yil birinchi chorak tadbirlar rejasi tasdiqlandi</span><span class="ticker-sep"> · </span>
+      <span>Xalqaro musiqa festivali uchun ariza qabul qilinmoqda</span><span class="ticker-sep"> · </span>
+      <span>Navro'z bayrami munosabati bilan maxsus konsert e'lon qilindi</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: BOSH SAHIFA
+════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <section class="hero" style="padding:0;">
+    <div class="slides-wrapper" id="slidesWrapper">
+      <div class="slide">
+        <svg class="slide-bg" viewBox="0 0 1320 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1140"/><stop offset="60%" stop-color="#151e72"/><stop offset="100%" stop-color="#1e1060"/></linearGradient><radialGradient id="sg1" cx="75%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(100,120,220,0.18)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+          <rect width="1320" height="600" fill="url(#s1)"/><rect width="1320" height="600" fill="url(#sg1)"/>
+          <path d="M200 600 Q200 160 660 140 Q1120 160 1120 600" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2"/>
+          <rect x="0" y="0" width="220" height="600" fill="rgba(90,20,20,0.07)"/><rect x="1100" y="0" width="220" height="600" fill="rgba(90,20,20,0.07)"/>
+          <ellipse cx="580" cy="440" rx="35" ry="120" fill="rgba(0,0,0,0.35)"/>
+          <ellipse cx="660" cy="420" rx="30" ry="140" fill="rgba(0,0,0,0.35)"/>
+          <ellipse cx="740" cy="450" rx="32" ry="110" fill="rgba(0,0,0,0.35)"/>
+          <ellipse cx="800" cy="435" rx="28" ry="125" fill="rgba(0,0,0,0.30)"/>
+          <ellipse cx="660" cy="560" rx="260" ry="30" fill="rgba(0,0,0,0.25)"/>
+        </svg>
+        <div class="slide-overlay"></div>
+        <div class="slide-line"></div>
+        <div class="slide-content">
+          <div class="slide-tag">Konsert dasturi</div>
+          <h1 class="slide-title">Navoiy viloyatining<br>Madaniyat Bayrami</h1>
+          <p class="slide-desc">O'zbekkonsert davlat muassasasi tomonidan tashkil etilgan yillik madaniy tadbirlar silsilasi — san'at va milliy merosni ulug'lash</p>
+          <button class="slide-btn" onclick="showPage('news')">Batafsil ma'lumot</button>
+        </div>
+      </div>
+
+      <div class="slide">
+        <svg class="slide-bg" viewBox="0 0 1320 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f0a2e"/><stop offset="50%" stop-color="#1a1450"/><stop offset="100%" stop-color="#1F2B8F"/></linearGradient></defs>
+          <rect width="1320" height="600" fill="url(#s2)"/>
+          <path d="M920 260 Q920 130 1000 120 Q1080 130 1080 260" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <path d="M0 300 Q330 240 660 300 Q990 360 1320 300" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+          <circle cx="200" cy="80" r="1.5" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="400" cy="50" r="1.2" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="600" cy="90" r="1.5" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="slide-overlay"></div>
+        <div class="slide-line"></div>
+        <div class="slide-content">
+          <div class="slide-tag">Rasmiy tadbir</div>
+          <h1 class="slide-title">Milliy San'at va<br>Musiqa Festivali</h1>
+          <p class="slide-desc">Viloyat madaniyati namoyandalarining katta bayram konserti — an'ana va zamonaviylikning uyg'unligi</p>
+          <button class="slide-btn" onclick="showPage('interactive')">Tadbirlar jadvali</button>
+        </div>
+      </div>
+
+      <div class="slide">
+        <svg class="slide-bg" viewBox="0 0 1320 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="s3" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#060e30"/><stop offset="100%" stop-color="#0e1c4e"/></linearGradient></defs>
+          <rect width="1320" height="600" fill="url(#s3)"/>
+          <rect x="60" y="240" width="110" height="360" fill="rgba(20,35,80,0.7)"/>
+          <rect x="240" y="180" width="160" height="420" fill="rgba(18,30,70,0.75)"/>
+          <rect x="430" y="260" width="180" height="340" fill="rgba(22,38,88,0.7)"/>
+          <path d="M430 260 Q520 160 610 260" fill="rgba(22,38,88,0.75)"/>
+          <rect x="880" y="250" width="200" height="350" fill="rgba(22,36,82,0.7)"/>
+          <circle cx="100" cy="60" r="1.8" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="500" cy="70" r="1.5" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="1200" cy="90" r="40" fill="rgba(200,210,255,0.08)"/>
+          <circle cx="1220" cy="82" r="32" fill="rgba(6,14,48,0.95)"/>
+        </svg>
+        <div class="slide-overlay"></div>
+        <div class="slide-line"></div>
+        <div class="slide-content">
+          <div class="slide-tag">Viloyat madaniyati</div>
+          <h1 class="slide-title">Navoiy viloyati —<br>San'at va Madaniyat</h1>
+          <p class="slide-desc">Muassasamiz Navoiy viloyatidagi madaniy hayotni rivojlantirishga doimiy hissa qo'shib kelmoqda</p>
+          <button class="slide-btn" onclick="showPage('about')">Muassasa haqida</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide-counter" id="slideCounter"><strong>1</strong> / 3</div>
+    <button class="slider-arrow prev" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="slider-arrow next" onclick="changeSlide(1)">&#8594;</button>
+    <div class="slider-controls" id="sliderDots"></div>
+  </section>
+
+  <!-- NEWS -->
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-row">
+        <div>
+          <div class="section-label">Axborot xizmati</div>
+          <h2 class="section-title">So'nggi yangiliklar</h2>
+          <p class="section-subtitle">Muassasamiz faoliyati va madaniy hayotga oid eng so'nggi xabarlar</p>
+        </div>
+        <button class="btn-outline" onclick="showPage('news')">Barcha yangiliklar</button>
+      </div>
+      <div class="news-grid">
+        <div class="news-card featured" onclick="showPage('news')">
+          <div class="news-thumb"><svg viewBox="0 0 700 440"><defs><linearGradient id="ng1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141e72"/><stop offset="100%" stop-color="#0e3060"/></linearGradient></defs><rect width="700" height="440" fill="url(#ng1)"/><path d="M200 0 L100 300" stroke="rgba(200,210,255,0.04)" stroke-width="30"/><path d="M350 0 L350 250" stroke="rgba(200,210,255,0.05)" stroke-width="40"/><ellipse cx="350" cy="320" rx="200" ry="60" fill="rgba(255,255,255,0.025)"/><text x="350" y="390" fill="rgba(255,255,255,0.06)" font-size="12" text-anchor="middle" font-family="sans-serif" letter-spacing="4">O'ZBEKKONSERT · NAVOIY · 2026</text></svg></div>
+          <div class="news-body">
+            <div class="news-cat">Muhim yangilik</div>
+            <h3 class="news-title-el">Navoiy viloyatida katta madaniyat festivali bo'lib o'tdi — ishtirokchilar soni rekord darajada</h3>
+            <p class="news-excerpt">Viloyat hukumati va O'zbekkonsert davlat muassasasi hamkorligida o'tkazilgan yillik madaniyat festivaliga 5 000 dan ortiq tomoshabin jalb etildi.</p>
+            <div class="news-footer"><span class="news-date">20 Fevral, 2026</span><button class="news-read" onclick="showPage('news')">Davom etish</button></div>
+          </div>
+        </div>
+        <div class="news-card" onclick="showPage('news')">
+          <div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1a2a5a"/><circle cx="200" cy="100" r="80" fill="rgba(255,255,255,0.04)"/></svg></div>
+          <div class="news-body"><div class="news-cat">Tadbir</div><h3 class="news-title-el">Viloyat yoshlar konsert dasturi muvaffaqiyatli o'tdi</h3><p class="news-excerpt">80 dan ortiq yosh iste'dodli ijrochilar mahoratlarini namoyish etdi.</p><div class="news-footer"><span class="news-date">18 Fevral, 2026</span><button class="news-read">Davom etish</button></div></div>
+        </div>
+        <div class="news-card" onclick="showPage('news')">
+          <div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1e1a50"/><rect x="60" y="50" width="280" height="130" fill="rgba(255,255,255,0.03)" rx="2"/></svg></div>
+          <div class="news-body"><div class="news-cat">Hamkorlik</div><h3 class="news-title-el">Xalqaro madaniy almashish dasturi doirasida kelishuv imzolandi</h3><p class="news-excerpt">Muassasamiz qo'shni viloyatlar bilan madaniy loyihalar amalga oshirishga kelishib oldi.</p><div class="news-footer"><span class="news-date">15 Fevral, 2026</span><button class="news-read">Davom etish</button></div></div>
+        </div>
+        <div class="news-card" onclick="showPage('news')">
+          <div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#12213e"/><path d="M0 80 Q100 40 200 80 Q300 120 400 80" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/></svg></div>
+          <div class="news-body"><div class="news-cat">E'lon</div><h3 class="news-title-el">2026-yil ikkinchi chorak konsert rejasi e'lon qilindi</h3><p class="news-excerpt">Aprel–iyun oylari uchun mo'ljallangan tadbirlar rejasi tasdiqlandi.</p><div class="news-footer"><span class="news-date">12 Fevral, 2026</span><button class="news-read">Davom etish</button></div></div>
+        </div>
+        <div class="news-card" onclick="showPage('news')">
+          <div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1a1640"/><circle cx="200" cy="113" r="70" fill="rgba(255,255,255,0.03)"/></svg></div>
+          <div class="news-body"><div class="news-cat">Rasmiy</div><h3 class="news-title-el">Muassasa rahbariyatining press-konferensiyasi bo'lib o'tdi</h3><p class="news-excerpt">Muassasa direktori joriy yil rejalari haqida ommaviy axborot vositalariga ma'lumot berdi.</p><div class="news-footer"><span class="news-date">10 Fevral, 2026</span><button class="news-read">Davom etish</button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="container" style="padding:0 32px;">
+      <div class="stats-inner">
+        <div class="stat-item"><span class="stat-num" data-target="120" data-suffix="+">0<span class="stat-unit">+</span></span><span class="stat-label">Ijodiy jamoa va artistlar</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="350" data-suffix="+">0<span class="stat-unit">+</span></span><span class="stat-label">Yillik tadbirlar soni</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="50" data-suffix="К+">0<span class="stat-unit">К+</span></span><span class="stat-label">Yillik tomoshabinlar</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="40" data-suffix="+">0<span class="stat-unit">+</span></span><span class="stat-label">Yil faoliyat tarixi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS preview -->
+  <section style="background:var(--off);">
+    <div class="container">
+      <div class="section-row">
+        <div><div class="section-label">Tadbirlar jadvali</div><h2 class="section-title">Yaqinlashib kelayotgan tadbirlar</h2></div>
+        <button class="btn-outline" onclick="showPage('interactive')">Barcha tadbirlar</button>
+      </div>
+      <div class="events-grid">
+        <div class="event-card" onclick="showPage('interactive')">
+          <div class="event-poster-wrap">
+            <svg class="event-poster" viewBox="0 0 600 400"><defs><linearGradient id="ep1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1F2B8F"/><stop offset="100%" stop-color="#0e1a5a"/></linearGradient></defs><rect width="600" height="400" fill="url(#ep1)"/><path d="M0 200 Q150 140 300 200 Q450 260 600 200" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">NAVOIY KLASSIKA</text></svg>
+            <div class="event-date-badge"><span class="day">05</span><span class="month">Mart</span></div>
+          </div>
+          <div class="event-body"><div class="event-venue">📍 Navoiy Drama teatri</div><h3 class="event-title-el">Klassik musiqa kechasi — Bahor festivali ochilishi</h3><div class="event-meta">🕖 18:30 · Kirish: 50,000 so'm</div><button class="event-btn">Batafsil ma'lumot</button></div>
+        </div>
+        <div class="event-card" onclick="showPage('interactive')">
+          <div class="event-poster-wrap">
+            <svg class="event-poster" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1a1252"/><path d="M60 350 Q300 100 540 350" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">XALQ QO'SHIQLARI</text></svg>
+            <div class="event-date-badge"><span class="day">12</span><span class="month">Mart</span></div>
+          </div>
+          <div class="event-body"><div class="event-venue">📍 Viloyat madaniyat saroyi</div><h3 class="event-title-el">Xalq qo'shiqlari va milliy raqslar kechasi</h3><div class="event-meta">🕕 17:00 · Kirish bepul</div><button class="event-btn">Batafsil ma'lumot</button></div>
+        </div>
+        <div class="event-card" onclick="showPage('interactive')">
+          <div class="event-poster-wrap">
+            <svg class="event-poster" viewBox="0 0 600 400"><rect width="600" height="400" fill="#0f1a46"/><path d="M100 400 Q300 100 500 400" fill="rgba(255,255,255,0.02)"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">NAVRO'Z · 2026</text></svg>
+            <div class="event-date-badge"><span class="day">20</span><span class="month">Mart</span></div>
+          </div>
+          <div class="event-body"><div class="event-venue">📍 Navoiy markaziy maydoni</div><h3 class="event-title-el">Navro'z bayrami — Katta konsert va tomoshalar</h3><div class="event-meta">🕐 13:00 · Kirish bepul</div><button class="event-btn">Batafsil ma'lumot</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-strip-pattern"></div>
+    <div class="about-strip-inner">
+      <div class="about-strip-text">
+        <h2>O'zbekkonsert davlat muassasasi<br>Navoiy viloyati haqida</h2>
+        <p>Muassasamiz 1980-yildan buyon Navoiy viloyatida madaniyat, san'at va musiqa sohasida xizmat qilib kelmoqda. Biz milliy madaniy merosni asrab-avaylash, zamonaviy ijodni qo'llab-quvvatlash va xalqimizga yuksak san'at asarlarini yetkazib berishni o'z oldimizga maqsad qilib qo'yganmiz.</p>
+        <div class="about-strip-btns">
+          <button class="btn-white" onclick="showPage('about')">Muassasa haqida</button>
+          <button class="btn-ghost-white" onclick="showPage('contact')">Aloqa</button>
+        </div>
+      </div>
+      <div class="about-strip-links">
+        <div class="about-link" onclick="showPage('about')"><div class="about-link-icon">🏛</div><span class="about-link-label">Muassasa tuzilmasi</span><span class="about-link-arrow">›</span></div>
+        <div class="about-link" onclick="showPage('opendata')"><div class="about-link-icon">📊</div><span class="about-link-label">Ochiq ma'lumotlar</span><span class="about-link-arrow">›</span></div>
+        <div class="about-link" onclick="showPage('interactive')"><div class="about-link-icon">📋</div><span class="about-link-label">Faoliyat rejalari</span><span class="about-link-arrow">›</span></div>
+        <div class="about-link" onclick="showPage('documents')"><div class="about-link-icon">⚖️</div><span class="about-link-label">Me'yoriy hujjatlar</span><span class="about-link-arrow">›</span></div>
+        <div class="about-link" onclick="showPage('contact')"><div class="about-link-icon">📞</div><span class="about-link-label">Murojaat qilish</span><span class="about-link-arrow">›</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY preview -->
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-row">
+        <div><div class="section-label">Fotogalereya</div><h2 class="section-title">Rasmiy foto hisobotlar</h2></div>
+        <button class="btn-outline" onclick="showPage('news')">Barcha rasmlar</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="showPage('news')"><svg viewBox="0 0 520 440" style="width:100%;height:100%;"><defs><linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#111e6e"/><stop offset="100%" stop-color="#0e2858"/></linearGradient></defs><rect width="520" height="440" fill="url(#gg1)"/><ellipse cx="260" cy="300" rx="180" ry="60" fill="rgba(255,255,255,0.025)"/><text x="260" y="400" fill="rgba(255,255,255,0.06)" font-size="10" text-anchor="middle" letter-spacing="3" font-family="sans-serif">FESTIVAL 2026 · NAVOIY</text></svg><div class="gallery-overlay"><div class="gallery-caption">Festival 2026</div></div></div>
+        <div class="gallery-item" onclick="showPage('news')"><svg viewBox="0 0 400 220" style="width:100%;height:100%;"><rect width="400" height="220" fill="#181050"/><circle cx="200" cy="110" r="70" fill="rgba(255,255,255,0.03)"/></svg><div class="gallery-overlay"><div class="gallery-caption">Klassik kecha</div></div></div>
+        <div class="gallery-item" onclick="showPage('news')"><svg viewBox="0 0 300 220" style="width:100%;height:100%;"><rect width="300" height="220" fill="#0d1a50"/><path d="M0 110 Q75 60 150 110 Q225 160 300 110" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/></svg><div class="gallery-overlay"><div class="gallery-caption">Milliy raqs</div></div></div>
+        <div class="gallery-item" onclick="showPage('news')"><svg viewBox="0 0 300 220" style="width:100%;height:100%;"><rect width="300" height="220" fill="#14204a"/></svg><div class="gallery-overlay"><div class="gallery-caption">Rasmiy tadbir</div></div></div>
+        <div class="gallery-item" onclick="showPage('news')"><svg viewBox="0 0 400 220" style="width:100%;height:100%;"><rect width="400" height="220" fill="#0e1a3e"/><path d="M0 80 Q100 40 200 80 Q300 120 400 80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg><div class="gallery-overlay"><div class="gallery-caption">Konsert 2025</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS preview -->
+  <section style="background:var(--off);">
+    <div class="container">
+      <div class="section-row">
+        <div><div class="section-label">Me'yoriy hujjatlar</div><h2 class="section-title">Rasmiy hujjatlar</h2><p class="section-subtitle">Muassasa faoliyatiga oid qonunchilik va me'yoriy hujjatlar</p></div>
+        <button class="btn-outline" onclick="showPage('documents')">Barcha hujjatlar</button>
+      </div>
+      <div class="docs-grid">
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">📄</div><div class="doc-info"><div class="doc-title">Muassasa ustavi va nizomi (2024)</div><div class="doc-meta"><span class="doc-badge">PDF</span>· 24.01.2024 · 2.4 MB</div></div><div class="doc-dl">↓</div></div>
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">📋</div><div class="doc-info"><div class="doc-title">2026-yil faoliyat rejasi</div><div class="doc-meta"><span class="doc-badge">DOCX</span>· 10.01.2026 · 1.1 MB</div></div><div class="doc-dl">↓</div></div>
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">📊</div><div class="doc-info"><div class="doc-title">2025-yil yillik hisobot</div><div class="doc-meta"><span class="doc-badge">PDF</span>· 15.12.2025 · 5.7 MB</div></div><div class="doc-dl">↓</div></div>
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">📝</div><div class="doc-info"><div class="doc-title">Xizmatlar tarifi va narxlari</div><div class="doc-meta"><span class="doc-badge">PDF</span>· 01.01.2026 · 0.8 MB</div></div><div class="doc-dl">↓</div></div>
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">⚖️</div><div class="doc-info"><div class="doc-title">Ichki mehnat tartibi qoidalari</div><div class="doc-meta"><span class="doc-badge">PDF</span>· 01.03.2025 · 1.2 MB</div></div><div class="doc-dl">↓</div></div>
+        <div class="doc-item" onclick="showPage('documents')"><div class="doc-icon">📜</div><div class="doc-info"><div class="doc-title">Tender va xaridlar haqida ma'lumot</div><div class="doc-meta"><span class="doc-badge">PDF</span>· 05.02.2026 · 0.6 MB</div></div><div class="doc-dl">↓</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS quick -->
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-row" style="margin-bottom:36px;"><div><div class="section-label">Aloqa</div><h2 class="section-title">Biz bilan bog'laning</h2></div><button class="btn-outline" onclick="showPage('contact')">Aloqa sahifasi</button></div>
+      <div class="contacts-layout">
+        <div class="contact-left">
+          <h3>Muassasa manzili va aloqa</h3>
+          <div class="contact-item"><div class="contact-ic">📍</div><div><div class="contact-label">Manzil</div><div class="contact-value">Navoiy shahri, Istiqlol ko'chasi, 1-uy</div></div></div>
+          <div class="contact-item"><div class="contact-ic">📞</div><div><div class="contact-label">Telefon</div><div class="contact-value">+998 79 224 00 00</div></div></div>
+          <div class="contact-item"><div class="contact-ic">✉️</div><div><div class="contact-label">Elektron pochta</div><div class="contact-value">info@ozbekkonsert-navoi.uz</div></div></div>
+          <div class="contact-item"><div class="contact-ic">🕐</div><div><div class="contact-label">Ish vaqti</div><div class="contact-value">Dushanba–Juma: 09:00–18:00</div></div></div>
+        </div>
+        <div class="contact-right">
+          <svg viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <rect width="560" height="380" fill="#e8ecf4"/>
+            <rect x="0" y="155" width="560" height="14" fill="#c8cfde"/><rect x="0" y="210" width="560" height="9" fill="#c8cfde"/>
+            <rect x="200" y="0" width="12" height="380" fill="#c8cfde"/><rect x="320" y="0" width="9" height="380" fill="#c8cfde"/>
+            <rect x="30" y="20" width="150" height="118" fill="#d5dbe8" rx="2"/><rect x="220" y="20" width="80" height="118" fill="#d5dbe8" rx="2"/>
+            <rect x="340" y="20" width="110" height="118" fill="#d5dbe8" rx="2"/>
+            <rect x="30" y="185" width="150" height="80" fill="#d5dbe8" rx="2"/>
+            <rect x="220" y="240" width="80" height="120" fill="#d5dbe8" rx="2"/>
+            <rect x="340" y="185" width="110" height="170" fill="#d5dbe8" rx="2"/>
+            <circle cx="275" cy="175" r="22" fill="#1F2B8F"/><circle cx="275" cy="175" r="9" fill="#fff"/>
+            <line x1="275" y1="196" x2="275" y2="218" stroke="#1F2B8F" stroke-width="3"/>
+            <rect x="185" y="222" width="180" height="30" fill="#1F2B8F" rx="2"/>
+            <text x="275" y="242" fill="#fff" font-size="11" text-anchor="middle" font-family="sans-serif">O'zbekkonsert · Navoiy</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-home -->
+
+<!-- ════════════════════════════════════
+     PAGE: O'ZBEKKONSERT (ABOUT)
+════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>O'zbekkonsert</span></div>
+      <div class="page-hero-tag">Muassasa haqida</div>
+      <h1>O'zbekkonsert davlat muassasasi</h1>
+      <p>Navoiy viloyatida madaniyat, san'at va musiqa sohasida xizmat qiluvchi yetakchi davlat muassasasi</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card"><div class="info-card-icon">🏛</div><h3>Muassasa tarixi</h3><p>O'zbekkonsert davlat muassasasi Navoiy viloyati 1980-yilda tashkil etilgan bo'lib, 40 yildan ortiq milliy madaniyatni rivojlantirish yo'lida faoliyat yuritib kelmoqda.</p></div>
+        <div class="info-card"><div class="info-card-icon">🎭</div><h3>Maqsad va vazifalar</h3><p>Milliy madaniy merosni asrab-avaylash, zamonaviy ijodni qo'llab-quvvatlash va aholига yuksak san'at asarlarini yetkazib berish muassasamizning bosh maqsadidir.</p></div>
+        <div class="info-card"><div class="info-card-icon">👥</div><h3>Jamoamiz</h3><p>120 dan ortiq malakali mutaxassis, rejissyor, musiqachi va ijodkor kadrlar muassasamiz jamoasini tashkil etadi.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+        <div>
+          <div class="section-label">Muassasa haqida</div>
+          <h2 class="section-title" style="margin-bottom:20px;">Biz kim?</h2>
+          <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:16px;">O'zbekkonsert davlat muassasasi Navoiy viloyati — viloyatdagi asosiy madaniy markazlardan biri bo'lib, har yili yuzlab konsert, festival va madaniy tadbirlarni tashkil etadi.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:16px;">Muassasamiz O'zbekiston Madaniyat vazirligi va Navoiy viloyati hokimligi bilan hamkorlikda ish olib boradi. Viloyatdagi barcha yirik madaniy tadbirlar muassasamiz ishtiroki va rahnamoligida amalga oshiriladi.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:28px;">Milliy musiqamiz, raqs san'ati va teatr ijrochiligi orqali biz Navoiy viloyatining madaniy hayotini boyitib, avlodlarga milliy qadriyatlarni yetkazib berishni o'z burchi deb biladi.</p>
+          <button class="btn-primary-solid" onclick="showPage('contact')">Biz bilan bog'laning</button>
+        </div>
+        <div>
+          <div class="section-label">Rahbariyat</div>
+          <h2 class="section-title" style="margin-bottom:24px;">Muassasa boshqaruvi</h2>
+          <table class="data-table" style="margin-bottom:24px;">
+            <thead><tr><th>Lavozim</th><th>F.I.O.</th></tr></thead>
+            <tbody>
+              <tr><td>Direktor</td><td>Ergashev Nodirjon Salimovich</td></tr>
+              <tr><td>Direktor o'rinbosari</td><td>Qodirov Sherzod Anvarovich</td></tr>
+              <tr><td>Bosh hisobchi</td><td>Nazarova Maftuna Abdullayevna</td></tr>
+              <tr><td>Badiiy rahbar</td><td>Toshmatov Alisher Karimovich</td></tr>
+              <tr><td>PR va axborot bo'limi</td><td>Xolmatova Dilnoza Baxtiyorovna</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--off);padding:56px 0;">
+    <div class="container">
+      <div class="section-label">Ko'p so'raladigan savollar</div>
+      <h2 class="section-title" style="margin-bottom:32px;">Savollar va javoblar</h2>
+      <div class="accordion">
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Muassasa qanday xizmatlar ko'rsatadi?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Muassasamiz konsert va festival tashkil etish, badiiy jamoalarni qo'llab-quvvatlash, madaniy tadbirlarni rejalashtirish va amalga oshirish, san'at sohasidagi talantlarga yo'l ochish xizmatlarini ko'rsatadi.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Muassasaga qanday murojaat qilsa bo'ladi?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Muassasamizga telefon, elektron pochta yoki bevosita tashrif buyurish orqali murojaat qilishingiz mumkin. Ish vaqtimiz: Dushanba–Juma 09:00–18:00, Shanba 09:00–13:00.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Konsert va tadbirlar taqvimini qayerdan topsa bo'ladi?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Barcha rejalashtirilgan tadbirlar saytimizning "Interaktiv xizmatlar" bo'limida joylashtiriladi. Shuningdek, ijtimoiy tarmoqlarimizdagi sahifalardan ham kuzatib borishingiz mumkin.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Muassasada ishlash uchun qanday murojaat qilish kerak?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Ochiq vakansiyalar haqida ma'lumot saytimizning "Ochiq ma'lumotlar" bo'limida e'lon qilinadi. Murojaat uchun rezyumingizni info@ozbekkonsert-navoi.uz manziliga yuboring.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: AXBOROT XIZMATI (NEWS)
+════════════════════════════════════ -->
+<div class="page" id="page-news">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>Axborot xizmati</span></div>
+      <div class="page-hero-tag">Axborot xizmati</div>
+      <h1>Yangiliklar va matbuot xabarlari</h1>
+      <p>Muassasamiz faoliyati, madaniy tadbirlar va viloyat hayotiga oid eng so'nggi xabarlar</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-all')">Barcha yangiliklar</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-events-news')">Tadbirlar</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-official')">Rasmiy xabarlar</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-gallery-tab')">Fotogalereya</button>
+      </div>
+
+      <div class="tab-content active" id="tab-all">
+        <div class="news-grid">
+          <div class="news-card featured"><div class="news-thumb"><svg viewBox="0 0 700 440"><defs><linearGradient id="ng2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141e72"/><stop offset="100%" stop-color="#0e3060"/></linearGradient></defs><rect width="700" height="440" fill="url(#ng2)"/><ellipse cx="350" cy="320" rx="200" ry="60" fill="rgba(255,255,255,0.025)"/></svg></div><div class="news-body"><div class="news-cat">Muhim yangilik</div><h3 class="news-title-el">Navoiy viloyatida katta madaniyat festivali bo'lib o'tdi — ishtirokchilar soni rekord darajada</h3><p class="news-excerpt">Viloyat hukumati va O'zbekkonsert davlat muassasasi hamkorligida o'tkazilgan yillik madaniyat festivaliga 5 000 dan ortiq tomoshabin jalb etildi. Tadbirda 120 dan ziyod ijodiy jamoalar ishtirok etdi. Festival davomida xalq musiqasi, milliy raqslar va zamonaviy ijro namoyish etildi.</p><div class="news-footer"><span class="news-date">20 Fevral, 2026</span><span class="news-date">👁 1,245 ko'rishlar</span></div></div></div>
+          <div class="news-card"><div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1a2a5a"/><circle cx="200" cy="100" r="80" fill="rgba(255,255,255,0.04)"/></svg></div><div class="news-body"><div class="news-cat">Tadbir</div><h3 class="news-title-el">Viloyat yoshlar konsert dasturi muvaffaqiyatli o'tdi</h3><p class="news-excerpt">Yoshlar ijodiyoti bayramida 80 dan ortiq yosh iste'dodli ijrochilar mahoratlarini namoyish etdi.</p><div class="news-footer"><span class="news-date">18 Fevral, 2026</span></div></div></div>
+          <div class="news-card"><div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1e1a50"/></svg></div><div class="news-body"><div class="news-cat">Hamkorlik</div><h3 class="news-title-el">Xalqaro madaniy almashish dasturi doirasida kelishuv imzolandi</h3><p class="news-excerpt">Muassasamiz qo'shni viloyatlar bilan madaniy loyihalar amalga oshirishga kelishib oldi.</p><div class="news-footer"><span class="news-date">15 Fevral, 2026</span></div></div></div>
+          <div class="news-card"><div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#12213e"/></svg></div><div class="news-body"><div class="news-cat">E'lon</div><h3 class="news-title-el">2026-yil ikkinchi chorak konsert rejasi e'lon qilindi</h3><p class="news-excerpt">Aprel–iyun oylari uchun mo'ljallangan tadbirlar rejasi tasdiqlandi.</p><div class="news-footer"><span class="news-date">12 Fevral, 2026</span></div></div></div>
+          <div class="news-card"><div class="news-thumb"><svg viewBox="0 0 400 225"><rect width="400" height="225" fill="#1a1640"/></svg></div><div class="news-body"><div class="news-cat">Rasmiy</div><h3 class="news-title-el">Muassasa rahbariyatining press-konferensiyasi bo'lib o'tdi</h3><p class="news-excerpt">Muassasa direktori joriy yil rejalari haqida ma'lumot berdi.</p><div class="news-footer"><span class="news-date">10 Fevral, 2026</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-events-news">
+        <div class="events-grid">
+          <div class="event-card"><div class="event-poster-wrap"><svg class="event-poster" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1F2B8F"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">KLASSIK MUSIQA</text></svg><div class="event-date-badge"><span class="day">05</span><span class="month">Mart</span></div></div><div class="event-body"><div class="event-venue">📍 Drama teatri</div><h3 class="event-title-el">Klassik musiqa kechasi</h3><div class="event-meta">🕖 18:30 · 50,000 so'm</div><button class="event-btn" onclick="showPage('interactive')">Batafsil</button></div></div>
+          <div class="event-card"><div class="event-poster-wrap"><svg class="event-poster" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1a1252"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">XALQ MUSIQASI</text></svg><div class="event-date-badge"><span class="day">12</span><span class="month">Mart</span></div></div><div class="event-body"><div class="event-venue">📍 Madaniyat saroyi</div><h3 class="event-title-el">Xalq qo'shiqlari kechasi</h3><div class="event-meta">🕕 17:00 · Bepul</div><button class="event-btn" onclick="showPage('interactive')">Batafsil</button></div></div>
+          <div class="event-card"><div class="event-poster-wrap"><svg class="event-poster" viewBox="0 0 600 400"><rect width="600" height="400" fill="#0f1a46"/><text x="300" y="370" fill="rgba(255,255,255,0.28)" font-size="14" text-anchor="middle" font-family="sans-serif" letter-spacing="3">NAVRO'Z 2026</text></svg><div class="event-date-badge"><span class="day">20</span><span class="month">Mart</span></div></div><div class="event-body"><div class="event-venue">📍 Markaziy maydon</div><h3 class="event-title-el">Navro'z bayrami konserti</h3><div class="event-meta">🕐 13:00 · Bepul</div><button class="event-btn" onclick="showPage('interactive')">Batafsil</button></div></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-official">
+        <table class="data-table">
+          <thead><tr><th>Sana</th><th>Sarlavha</th><th>Tur</th><th>Holat</th></tr></thead>
+          <tbody>
+            <tr><td>20.02.2026</td><td>Madaniyat festivali yakunlandi</td><td>Hisobot</td><td><span class="badge badge-green">E'lon qilindi</span></td></tr>
+            <tr><td>15.02.2026</td><td>Xalqaro hamkorlik kelishuvi</td><td>Rasmiy</td><td><span class="badge badge-green">E'lon qilindi</span></td></tr>
+            <tr><td>10.02.2026</td><td>Direktor press-konferensiyasi</td><td>Press-reliz</td><td><span class="badge badge-green">E'lon qilindi</span></td></tr>
+            <tr><td>01.02.2026</td><td>2026-yil ish rejasi tasdiqlandi</td><td>Buyruq</td><td><span class="badge badge-blue">Arxiv</span></td></tr>
+            <tr><td>15.01.2026</td><td>Yangi yil konserti hisoboti</td><td>Hisobot</td><td><span class="badge badge-blue">Arxiv</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-content" id="tab-gallery-tab">
+        <div class="gallery-grid">
+          <div class="gallery-item"><svg viewBox="0 0 520 440" style="width:100%;height:100%;"><rect width="520" height="440" fill="#111e6e"/><text x="260" y="400" fill="rgba(255,255,255,0.06)" font-size="10" text-anchor="middle" letter-spacing="3" font-family="sans-serif">FESTIVAL 2026</text></svg><div class="gallery-overlay"><div class="gallery-caption">Festival 2026</div></div></div>
+          <div class="gallery-item"><svg viewBox="0 0 400 220" style="width:100%;height:100%;"><rect width="400" height="220" fill="#181050"/></svg><div class="gallery-overlay"><div class="gallery-caption">Klassik kecha</div></div></div>
+          <div class="gallery-item"><svg viewBox="0 0 300 220" style="width:100%;height:100%;"><rect width="300" height="220" fill="#0d1a50"/></svg><div class="gallery-overlay"><div class="gallery-caption">Milliy raqs</div></div></div>
+          <div class="gallery-item"><svg viewBox="0 0 300 220" style="width:100%;height:100%;"><rect width="300" height="220" fill="#14204a"/></svg><div class="gallery-overlay"><div class="gallery-caption">Rasmiy tadbir</div></div></div>
+          <div class="gallery-item"><svg viewBox="0 0 400 220" style="width:100%;height:100%;"><rect width="400" height="220" fill="#0e1a3e"/></svg><div class="gallery-overlay"><div class="gallery-caption">Konsert 2025</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: INTERAKTIV XIZMATLAR
+════════════════════════════════════ -->
+<div class="page" id="page-interactive">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>Interaktiv xizmatlar</span></div>
+      <div class="page-hero-tag">Interaktiv xizmatlar</div>
+      <h1>Interaktiv xizmatlar</h1>
+      <p>Tadbirlar jadvali, chiptalar, onlayn murojaat va boshqa elektron xizmatlar</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-row" style="margin-bottom:40px;"><div><div class="section-label">Xizmatlar</div><h2 class="section-title">Elektron xizmatlar ro'yxati</h2></div></div>
+      <div class="service-cards" style="margin-bottom:56px;">
+        <div class="service-card"><div class="service-card-icon">📅</div><div class="service-card-info"><h3>Tadbirlar taqvimi</h3><p>Barcha rejalashtirilgan konsert, festival va madaniy tadbirlar jadvali. Sana, joy va narxlar haqida to'liq ma'lumot.</p><span class="sc-link">Ko'rish</span></div></div>
+        <div class="service-card"><div class="service-card-icon">🎫</div><div class="service-card-info"><h3>Chipta band qilish</h3><p>Konsertlarga onlayn chipta band qilish xizmati. Istalgan vaqtda, istalgan joydan foydalaning.</p><span class="sc-link">Band qilish</span></div></div>
+        <div class="service-card"><div class="service-card-icon">📝</div><div class="service-card-info"><h3>Onlayn murojaat</h3><p>Muassasamizga onlayn murojaat, ariza va takliflar yuborish xizmati. 3 ish kuni ichida javob beriladi.</p><span class="sc-link">Murojaat qilish</span></div></div>
+        <div class="service-card"><div class="service-card-icon">🎭</div><div class="service-card-info"><h3>Sahna ijarasi</h3><p>Viloyat madaniyat muassasalari sah'nalarini tadbirlar uchun ijaraga olish. Ariza shakli orqali murojaat qiling.</p><span class="sc-link">Ariza topshirish</span></div></div>
+      </div>
+
+      <div class="section-label">Tadbirlar jadvali</div>
+      <h2 class="section-title" style="margin-bottom:32px;">2026-yil tadbirlar taqvimi</h2>
+      <table class="data-table">
+        <thead><tr><th>Sana</th><th>Tadbir nomi</th><th>Joy</th><th>Vaqt</th><th>Narx</th><th>Holat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>05 Mart</strong></td><td>Klassik musiqa kechasi — Bahor festivali</td><td>Drama teatri</td><td>18:30</td><td>50,000 so'm</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+          <tr><td><strong>12 Mart</strong></td><td>Xalq qo'shiqlari va milliy raqslar kechasi</td><td>Madaniyat saroyi</td><td>17:00</td><td>Bepul</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+          <tr><td><strong>20 Mart</strong></td><td>Navro'z bayrami — Katta konsert</td><td>Markaziy maydon</td><td>13:00</td><td>Bepul</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+          <tr><td><strong>05 Aprel</strong></td><td>Yosh iste'dodlar konserti</td><td>Yoshlar saroyi</td><td>16:00</td><td>30,000 so'm</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+          <tr><td><strong>18 Aprel</strong></td><td>Milliy musiqa festivali — I tur</td><td>Madaniyat saroyi</td><td>10:00</td><td>Bepul</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+          <tr><td><strong>09 May</strong></td><td>Xotira va qadrlash kuni konserti</td><td>Navoiy maydoni</td><td>11:00</td><td>Bepul</td><td><span class="badge badge-blue">Rejalashtirilgan</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section style="background:var(--off);padding:56px 0;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+        <div>
+          <div class="section-label">Murojaat shakli</div>
+          <h2 class="section-title" style="margin-bottom:28px;">Onlayn murojaat</h2>
+          <div class="contact-form">
+            <div class="form-grid2">
+              <div class="form-group"><label>Ism va familiya</label><input type="text" placeholder="To'liq ismingiz"></div>
+              <div class="form-group"><label>Telefon raqam</label><input type="tel" placeholder="+998 XX XXX XX XX"></div>
+            </div>
+            <div class="form-group"><label>Murojaat turi</label><select><option>Umumiy savol</option><option>Chipta band qilish</option><option>Sahna ijarasi</option><option>Hamkorlik taklifi</option><option>Shikoyat</option></select></div>
+            <div class="form-group"><label>Murojaat matni</label><textarea placeholder="Murojaat mazmunini kiriting..."></textarea></div>
+            <button class="btn-primary-solid" style="width:100%;" onclick="alert('Murojaatingiz qabul qilindi! 3 ish kuni ichida javob beramiz.')">Yuborish</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Tez-tez so'raladigan</div>
+          <h2 class="section-title" style="margin-bottom:24px;">Xizmatlar haqida</h2>
+          <div class="accordion">
+            <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Chiptalarni qanday band qilish mumkin?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Chiptalarni muassasamizning kassa orqali yoki telefon orqali band qilishingiz mumkin. Hozirda onlayn tizim joriy etilmoqda.</div></div>
+            <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Sahna ijarasini qanday rasmiylashtirish kerak?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Sahna ijarasi uchun muassasamizga rasmiy ariza topshirish zarur. Ariza ko'rib chiqish muddati 5 ish kuni.</div></div>
+            <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Tadbirlarda ishtirok etish uchun qanday ariza berish kerak?</h4><span class="acc-arrow">⌄</span></div><div class="acc-body">Tadbirlarda ishtirok etish uchun "Onlayn murojaat" shakli orqali ariza topshiring. Hamkorlik taklifi opsiyasini tanlang.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: OCHIQ MA'LUMOTLAR
+════════════════════════════════════ -->
+<div class="page" id="page-opendata">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>Ochiq ma'lumotlar</span></div>
+      <div class="page-hero-tag">Ochiq ma'lumotlar</div>
+      <h1>Ochiq ma'lumotlar portali</h1>
+      <p>O'zbekiston Respublikasi qonunchiligiga muvofiq muassasamiz faoliyatiga oid ochiq ma'lumotlar</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-row"><div><div class="section-label">Ochiq ma'lumotlar</div><h2 class="section-title">Ma'lumotlar to'plamlari</h2></div></div>
+      <div class="open-data-grid" style="margin-bottom:48px;">
+        <div class="od-card"><span class="od-icon">💰</span><div class="od-title">Moliya hisobotlari</div><div class="od-desc">Yillik byudjet va moliyaviy hisobotlar</div><span class="od-format">PDF · XLS</span></div>
+        <div class="od-card"><span class="od-icon">📋</span><div class="od-title">Faoliyat rejalari</div><div class="od-desc">Yillik va choraklik ish rejalari</div><span class="od-format">PDF</span></div>
+        <div class="od-card"><span class="od-icon">👥</span><div class="od-title">Xodimlar ro'yxati</div><div class="od-desc">Lavozimlar va ish haqi jadval</div><span class="od-format">XLS</span></div>
+        <div class="od-card"><span class="od-icon">📊</span><div class="od-title">Statistik ma'lumot</div><div class="od-desc">Tadbirlar va tomoshabinlar statistikasi</div><span class="od-format">XLS · JSON</span></div>
+        <div class="od-card"><span class="od-icon">🏛</span><div class="od-title">Mulk ma'lumotlari</div><div class="od-desc">Muassasa mulk va aktivlari ro'yxati</div><span class="od-format">PDF</span></div>
+        <div class="od-card"><span class="od-icon">📑</span><div class="od-title">Tender e'lonlari</div><div class="od-desc">Xarid va tender hujjatlari</div><span class="od-format">PDF</span></div>
+        <div class="od-card"><span class="od-icon">⚖️</span><div class="od-title">Shartномалар</div><div class="od-desc">Tuzilgan shartnomalar ro'yxati</div><span class="od-format">PDF</span></div>
+        <div class="od-card"><span class="od-icon">📬</span><div class="od-title">Murojaatlar</div><div class="od-desc">Fuqarolar murojaatlariga javoblar</div><span class="od-format">PDF</span></div>
+      </div>
+      <div class="section-label">Yillik hisobotlar</div>
+      <h2 class="section-title" style="margin-bottom:28px;">Moliyaviy hisobotlar</h2>
+      <table class="data-table">
+        <thead><tr><th>Yil</th><th>Hujjat nomi</th><th>Sana</th><th>Format</th><th>Hajm</th><th>Yuklab olish</th></tr></thead>
+        <tbody>
+          <tr><td>2025</td><td>Yillik moliyaviy hisobot (2025)</td><td>15.01.2026</td><td><span class="badge badge-red">PDF</span></td><td>4.2 MB</td><td><button class="btn-outline" style="padding:6px 14px;font-size:11px;">↓ Yuklab olish</button></td></tr>
+          <tr><td>2024</td><td>Yillik moliyaviy hisobot (2024)</td><td>10.01.2025</td><td><span class="badge badge-red">PDF</span></td><td>3.9 MB</td><td><button class="btn-outline" style="padding:6px 14px;font-size:11px;">↓ Yuklab olish</button></td></tr>
+          <tr><td>2023</td><td>Yillik moliyaviy hisobot (2023)</td><td>08.01.2024</td><td><span class="badge badge-red">PDF</span></td><td>3.7 MB</td><td><button class="btn-outline" style="padding:6px 14px;font-size:11px;">↓ Yuklab olish</button></td></tr>
+          <tr><td>2022</td><td>Yillik moliyaviy hisobot (2022)</td><td>12.01.2023</td><td><span class="badge badge-red">PDF</span></td><td>3.4 MB</td><td><button class="btn-outline" style="padding:6px 14px;font-size:11px;">↓ Yuklab olish</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: ME'YORIY HUJJATLAR
+════════════════════════════════════ -->
+<div class="page" id="page-documents">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>Me'yoriy hujjatlar</span></div>
+      <div class="page-hero-tag">Me'yoriy hujjatlar</div>
+      <h1>Me'yoriy-huquqiy hujjatlar</h1>
+      <p>Muassasa faoliyatini tartibga soluvchi qonunchilik va me'yoriy hujjatlar</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'doc-all')">Barcha hujjatlar</button>
+        <button class="tab-btn" onclick="switchTab(this,'doc-ustavlar')">Ustavlar</button>
+        <button class="tab-btn" onclick="switchTab(this,'doc-buyruqlar')">Buyruqlar</button>
+        <button class="tab-btn" onclick="switchTab(this,'doc-hisobotlar')">Hisobotlar</button>
+      </div>
+
+      <div class="tab-content active" id="doc-all">
+        <div class="docs-grid">
+          <div class="doc-item"><div class="doc-icon">📄</div><div class="doc-info"><div class="doc-title">Muassasa ustavi va nizomi (2024)</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 24.01.2024 · 2.4 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📋</div><div class="doc-info"><div class="doc-title">2026-yil faoliyat rejasi</div><div class="doc-meta"><span class="doc-badge">DOCX</span> · 10.01.2026 · 1.1 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📊</div><div class="doc-info"><div class="doc-title">2025-yil yillik hisobot</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 15.12.2025 · 5.7 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📝</div><div class="doc-info"><div class="doc-title">Xizmatlar tarifi va narxlari ro'yxati</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.01.2026 · 0.8 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">⚖️</div><div class="doc-info"><div class="doc-title">Ichki mehnat tartibi qoidalari</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.03.2025 · 1.2 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📜</div><div class="doc-info"><div class="doc-title">Tender va xaridlar haqida ma'lumot</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 05.02.2026 · 0.6 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📑</div><div class="doc-info"><div class="doc-title">Madaniyat sohasidagi milliy dastur</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 20.08.2024 · 3.1 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">🗂</div><div class="doc-info"><div class="doc-title">Xodimlar bilan ishlash tartibi</div><div class="doc-meta"><span class="doc-badge">DOCX</span> · 15.06.2025 · 0.9 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📌</div><div class="doc-info"><div class="doc-title">Antikorrupsiya siyosati</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.01.2025 · 1.4 MB</div></div><div class="doc-dl">↓</div></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="doc-ustavlar">
+        <div class="docs-grid">
+          <div class="doc-item"><div class="doc-icon">📄</div><div class="doc-info"><div class="doc-title">Muassasa ustavi va nizomi (2024)</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 24.01.2024 · 2.4 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📑</div><div class="doc-info"><div class="doc-title">Madaniyat sohasidagi milliy dastur</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 20.08.2024 · 3.1 MB</div></div><div class="doc-dl">↓</div></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="doc-buyruqlar">
+        <div class="docs-grid">
+          <div class="doc-item"><div class="doc-icon">⚖️</div><div class="doc-info"><div class="doc-title">Ichki mehnat tartibi qoidalari</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.03.2025 · 1.2 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">🗂</div><div class="doc-info"><div class="doc-title">Xodimlar bilan ishlash tartibi</div><div class="doc-meta"><span class="doc-badge">DOCX</span> · 15.06.2025 · 0.9 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📌</div><div class="doc-info"><div class="doc-title">Antikorrupsiya siyosati</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.01.2025 · 1.4 MB</div></div><div class="doc-dl">↓</div></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="doc-hisobotlar">
+        <div class="docs-grid">
+          <div class="doc-item"><div class="doc-icon">📊</div><div class="doc-info"><div class="doc-title">2025-yil yillik hisobot</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 15.12.2025 · 5.7 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📋</div><div class="doc-info"><div class="doc-title">2026-yil faoliyat rejasi</div><div class="doc-meta"><span class="doc-badge">DOCX</span> · 10.01.2026 · 1.1 MB</div></div><div class="doc-dl">↓</div></div>
+          <div class="doc-item"><div class="doc-icon">📝</div><div class="doc-info"><div class="doc-title">Xizmatlar tarifi va narxlari ro'yxati</div><div class="doc-meta"><span class="doc-badge">PDF</span> · 01.01.2026 · 0.8 MB</div></div><div class="doc-dl">↓</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: ALOQA
+════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Bosh sahifa</span><span class="breadcrumb-sep">›</span><span>Aloqa</span></div>
+      <div class="page-hero-tag">Aloqa</div>
+      <h1>Biz bilan bog'laning</h1>
+      <p>Savollaringiz, takliflaringiz yoki murojaatlaringiz bo'lsa — biz doim tayyor</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:56px;">
+        <div>
+          <div class="section-label">Aloqa ma'lumotlari</div>
+          <h2 class="section-title" style="margin-bottom:32px;">Manzil va rekvizitlar</h2>
+          <div class="contact-item"><div class="contact-ic">📍</div><div><div class="contact-label">Manzil</div><div class="contact-value">O'zbekiston, Navoiy viloyati, Navoiy shahri,<br>Istiqlol ko'chasi, 1-uy</div></div></div>
+          <div class="contact-item"><div class="contact-ic">📞</div><div><div class="contact-label">Telefon</div><div class="contact-value">+998 79 224 00 00<br>+998 79 224 00 01</div></div></div>
+          <div class="contact-item"><div class="contact-ic">📠</div><div><div class="contact-label">Faks</div><div class="contact-value">+998 79 224 00 02</div></div></div>
+          <div class="contact-item"><div class="contact-ic">✉️</div><div><div class="contact-label">Elektron pochta</div><div class="contact-value">info@ozbekkonsert-navoi.uz<br>axborot@ozbekkonsert-navoi.uz</div></div></div>
+          <div class="contact-item"><div class="contact-ic">🕐</div><div><div class="contact-label">Ish vaqti</div><div class="contact-value">Dushanba – Juma: 09:00 – 18:00<br>Shanba: 09:00 – 13:00<br>Yakshanba: dam olish kuni</div></div></div>
+          <div class="contact-item" style="border-bottom:none;"><div class="contact-ic">🏦</div><div><div class="contact-label">Bank rekvizitlari</div><div class="contact-value">INN: 123456789 · IFUT: 91234<br>H/r: 20208000000000000001</div></div></div>
+
+          <div style="margin-top:32px;padding-top:32px;border-top:1px solid var(--border);">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);margin-bottom:14px;">Ijtimoiy tarmoqlar</div>
+            <div style="display:flex;gap:10px;">
+              <div style="width:42px;height:42px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='#15206b'" onmouseout="this.style.background='#1F2B8F'">T</div>
+              <div style="width:42px;height:42px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='#15206b'" onmouseout="this.style.background='#1F2B8F'">In</div>
+              <div style="width:42px;height:42px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='#15206b'" onmouseout="this.style.background='#1F2B8F'">Fb</div>
+              <div style="width:42px;height:42px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='#15206b'" onmouseout="this.style.background='#1F2B8F'">Yt</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Murojaat shakli</div>
+          <h2 class="section-title" style="margin-bottom:28px;">Xabar yuborish</h2>
+          <div class="contact-form">
+            <div class="form-grid2">
+              <div class="form-group"><label>Ism *</label><input type="text" placeholder="Ismingiz"></div>
+              <div class="form-group"><label>Familiya *</label><input type="text" placeholder="Familiyangiz"></div>
+            </div>
+            <div class="form-grid2">
+              <div class="form-group"><label>Telefon *</label><input type="tel" placeholder="+998 XX XXX XX XX"></div>
+              <div class="form-group"><label>Elektron pochta</label><input type="email" placeholder="email@example.com"></div>
+            </div>
+            <div class="form-group"><label>Murojaat turi *</label><select><option>Umumiy savol</option><option>Taklif</option><option>Shikoyat</option><option>Hamkorlik</option><option>OAV murojaati</option></select></div>
+            <div class="form-group"><label>Xabar matni *</label><textarea placeholder="Xabar yoki murojaatingizni yozing..." style="min-height:130px;"></textarea></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;color:var(--muted);">
+              <input type="checkbox" id="agree" style="width:auto;"> 
+              <label for="agree" style="cursor:pointer;">Shaxsiy ma'lumotlarni qayta ishlashga rozilik beraman</label>
+            </div>
+            <button class="btn-primary-solid" style="width:100%;" onclick="submitContact()">Yuborish</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:56px;border:1px solid var(--border);overflow:hidden;">
+        <svg viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:380px;display:block;">
+          <rect width="1200" height="380" fill="#e8ecf4"/>
+          <rect x="0" y="160" width="1200" height="18" fill="#c8cfde"/>
+          <rect x="0" y="220" width="1200" height="12" fill="#c8cfde"/>
+          <rect x="0" y="290" width="1200" height="10" fill="#c8cfde"/>
+          <rect x="180" y="0" width="14" height="380" fill="#c8cfde"/>
+          <rect x="420" y="0" width="12" height="380" fill="#c8cfde"/>
+          <rect x="680" y="0" width="10" height="380" fill="#c8cfde"/>
+          <rect x="880" y="0" width="12" height="380" fill="#c8cfde"/>
+          <rect x="1080" y="0" width="10" height="380" fill="#c8cfde"/>
+          <rect x="30" y="20" width="130" height="120" fill="#d5dbe8" rx="2"/>
+          <rect x="200" y="20" width="200" height="120" fill="#d5dbe8" rx="2"/>
+          <rect x="450" y="20" width="200" height="120" fill="#d5dbe8" rx="2"/>
+          <rect x="700" y="20" width="160" height="120" fill="#d5dbe8" rx="2"/>
+          <rect x="900" y="20" width="270" height="120" fill="#d5dbe8" rx="2"/>
+          <rect x="30" y="190" width="130" height="80" fill="#d5dbe8" rx="2"/>
+          <rect x="200" y="235" width="200" height="130" fill="#d5dbe8" rx="2"/>
+          <rect x="700" y="235" width="160" height="130" fill="#d5dbe8" rx="2"/>
+          <rect x="900" y="190" width="270" height="175" fill="#d5dbe8" rx="2"/>
+          <circle cx="555" cy="190" r="28" fill="#1F2B8F"/>
+          <circle cx="555" cy="190" r="11" fill="#fff"/>
+          <line x1="555" y1="217" x2="555" y2="244" stroke="#1F2B8F" stroke-width="4"/>
+          <rect x="458" y="248" width="194" height="34" fill="#1F2B8F" rx="3"/>
+          <text x="555" y="271" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif" font-weight="600">O'zbekkonsert · Navoiy viloyati</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     FOOTER (always visible)
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg width="46" height="46" viewBox="0 0 62 62" fill="none">
+            <circle cx="31" cy="31" r="31" fill="rgba(255,255,255,0.08)"/>
+            <path d="M22.5 41 Q16 32 17 22 Q18 12 31 10 Q44 12 45 22 Q46 32 39.5 41 Q36 46 31 47 Q26 46 22.5 41Z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+            <line x1="21" y1="24" x2="41" y2="24" stroke="rgba(255,255,255,0.7)" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="25.5" y1="24" x2="25.5" y2="43.5" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <line x1="28.2" y1="24" x2="28.2" y2="46" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <line x1="31" y1="24" x2="31" y2="46.5" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <line x1="33.8" y1="24" x2="33.8" y2="46" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <line x1="36.5" y1="24" x2="36.5" y2="43.5" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <circle cx="31" cy="10.5" r="2.2" fill="rgba(255,255,255,0.85)"/>
+          </svg>
+          <div><div class="footer-logo-text">O'zbekkonsert davlat muassasasi</div><div class="footer-logo-region">Navoiy viloyati</div></div>
+        </div>
+        <p class="footer-desc">Navoiy viloyatida madaniyat, san'at va musiqa sohasida xizmat qiluvchi yetakchi davlat muassasasi. 1980-yildan buyon faoliyat yuritib kelmoqda.</p>
+        <div class="footer-socials">
+          <div class="footer-social">T</div><div class="footer-social">In</div>
+          <div class="footer-social">Fb</div><div class="footer-social">Yt</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Muassasa</h4>
+        <div class="footer-links">
+          <a onclick="showPage('home')">Bosh sahifa</a>
+          <a onclick="showPage('about')">O'zbekkonsert haqida</a>
+          <a onclick="showPage('about')">Rahbariyat</a>
+          <a onclick="showPage('about')">Tuzilma</a>
+          <a onclick="showPage('about')">Maqsad va vazifalar</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Xizmatlar</h4>
+        <div class="footer-links">
+          <a onclick="showPage('news')">Axborot xizmati</a>
+          <a onclick="showPage('interactive')">Tadbirlar</a>
+          <a onclick="showPage('news')">Galereya</a>
+          <a onclick="showPage('documents')">Hujjatlar</a>
+          <a onclick="showPage('interactive')">Interaktiv xizmatlar</a>
+          <a onclick="showPage('opendata')">Ochiq ma'lumotlar</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Foydali havolalar</h4>
+        <div class="footer-links">
+          <a>O'zbekiston hukumati</a>
+          <a>Madaniyat vazirligi</a>
+          <a>Navoiy viloyat hokimligi</a>
+          <a>O'zbekkonsert (markaziy)</a>
+          <a onclick="showPage('contact')">Fuqarolar murojaat</a>
+          <a onclick="showPage('contact')">Aloqa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 O'zbekkonsert davlat muassasasi Navoiy viloyati. Barcha huquqlar himoyalangan.</div>
+    <div>Maxfiylik siyosati &nbsp;·&nbsp; Foydalanish shartlari</div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+
+  // Update nav active state
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+
+  // Close mobile menu
+  document.getElementById('mainNav').classList.remove('open');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Restart slider if going home
+  if (id === 'home') {
+    reset();
+    // Animate stats
+    setTimeout(() => {
+      const strip = document.querySelector('.stats-strip');
+      if (strip) {
+        const rect = strip.getBoundingClientRect();
+        if (rect.top < window.innerHeight) animateStats();
+      }
+    }, 400);
+  }
+}
+
+// ═══════════════════════════════════
+// SLIDER
+// ═══════════════════════════════════
+let cur = 0, total = 3;
+const wrapper = document.getElementById('slidesWrapper');
+const dotsEl = document.getElementById('sliderDots');
+const counter = document.getElementById('slideCounter');
+let timer;
+
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => { goTo(i); reset(); };
+  dotsEl.appendChild(d);
+}
+function goTo(n) {
+  cur = (n + total) % total;
+  wrapper.style.transform = `translateX(-${cur * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  counter.innerHTML = `<strong>${cur + 1}</strong> / ${total}`;
+}
+function changeSlide(dir) { goTo(cur + dir); reset(); }
+function reset() { clearInterval(timer); timer = setInterval(() => goTo(cur + 1), 5500); }
+reset();
+
+// ═══════════════════════════════════
+// TICKER
+// ═══════════════════════════════════
+(()=>{ const el = document.getElementById('tickerInner'); el.innerHTML += el.innerHTML; })();
+
+// ═══════════════════════════════════
+// STATS COUNTER
+// ═══════════════════════════════════
+let statsAnimated = false;
+function animateStats() {
+  if (statsAnimated) return;
+  statsAnimated = true;
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '+';
+    let val = 0;
+    const inc = target / 60;
+    const iv = setInterval(() => {
+      val = Math.min(val + inc, target);
+      el.innerHTML = Math.floor(val) + '<span class="stat-unit">' + suffix + '</span>';
+      if (val >= target) clearInterval(iv);
+    }, 22);
+  });
+}
+const statsObs = new IntersectionObserver(e => {
+  if (e[0].isIntersecting) animateStats();
+});
+const strip = document.querySelector('.stats-strip');
+if (strip) statsObs.observe(strip);
+
+// ═══════════════════════════════════
+// HAMBURGER
+// ═══════════════════════════════════
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mainNav').classList.toggle('open');
+});
+
+// ═══════════════════════════════════
+// TABS
+// ═══════════════════════════════════
+function switchTab(btn, targetId) {
+  const parent = btn.closest('section, div.page');
+  // Deactivate all tabs in the same group
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Deactivate all tab-contents in same section
+  const contentParent = btn.closest('.container') || btn.closest('.page');
+  contentParent.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
+}
+
+// ═══════════════════════════════════
+// ACCORDION
+// ═══════════════════════════════════
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  // Close all siblings
+  item.parentElement.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ═══════════════════════════════════
+// CONTACT FORM SUBMIT
+// ═══════════════════════════════════
+function submitContact() {
+  const agree = document.getElementById('agree');
+  if (agree && !agree.checked) {
+    alert('Iltimos, shaxsiy ma\'lumotlarni qayta ishlashga rozilik bering.');
+    return;
+  }
+  alert('✅ Murojaatingiz muvaffaqiyatli yuborildi!\n\n3 ish kuni ichida sizga javob beramiz.');
+}
+</script>
+</body>
+</html>
